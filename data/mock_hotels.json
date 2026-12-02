@@ -4,7 +4,7 @@
     {"city": "Paris", "name": "Parisian Comfort", "rating": 4.2, "price": 110},
     {"city": "London", "name": "Hotelaa Lumiere", "rating": 4.25, "price": 1200},
     {"city": "London", "name": "Eiffelbb Stay", "rating": 4.90, "price": 950},
-    {"city": "NewYork", "name": "Parisiancc Comfort", "rating": 4.12, "price": 1100}
+    {"city": "New York", "name": "Parisiancc Comfort", "rating": 4.12, "price": 1100}
   ]
 
   

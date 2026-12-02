@@ -1,10 +1,35 @@
-import os
+import asyncio
 import json
+import os
+import time
 import httpx
+from dotenv import load_dotenv
 from google.adk.agents.llm_agent import Agent
 from google.genai import types
 
+load_dotenv()
+
 OPENWEATHERMAP_API_KEY = os.getenv("OPENWEATHERMAP_API_KEY")
+_APP_MODE = os.getenv("APP_MODE", "demo").strip().lower()
+_WEATHER_MODEL = (
+    os.getenv("GEMINI_TEST_MODEL", "gemini-3.5-flash-lite")
+    if _APP_MODE == "test"
+    else os.getenv("GEMINI_DEMO_MODEL", "gemini-3.5-flash")
+)
+_MIN_INTERVAL_SEC = 4.5
+_next_allowed_time = 0.0
+
+
+async def _throttle_weather_llm(callback_context, llm_request):
+    global _next_allowed_time
+    now = time.monotonic()
+    if now < _next_allowed_time:
+        wait = _next_allowed_time - now
+        _next_allowed_time += _MIN_INTERVAL_SEC
+        await asyncio.sleep(wait)
+    else:
+        _next_allowed_time = now + _MIN_INTERVAL_SEC
+    return None
 BASE_URL = "http://api.openweathermap.org/data/2.5/forecast"
 
 # --- Tool Function ---
@@ -76,7 +101,7 @@ async def get_weather(location: str) -> str:
 
 # Task 5: Build Weather Agent
 weather_agent = Agent(
-    model="gemini-2.5-flash",
+    model=_WEATHER_MODEL,
     name="weather_agent",
     description="Provides weather forecast for a given city.",
     instruction="""
@@ -86,6 +111,7 @@ weather_agent = Agent(
       Summarize the forecast clearly for the user.
     """,
     tools=[get_weather],
+    before_model_callback=_throttle_weather_llm,
     generate_content_config=types.GenerateContentConfig(
         safety_settings=[
             types.SafetySetting(
@@ -95,3 +121,5 @@ weather_agent = Agent(
         ]
     ),
 )
+
+root_agent = weather_agent
