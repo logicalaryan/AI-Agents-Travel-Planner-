@@ -1,5 +1,7 @@
 # AI Travel Planner (Google ADK + A2A Multi-Agent System)
 
+![AI Travel Planner System Design](images/AI%20Travel%20Planner%20System%20Design.png)
+
 A modular multi-agent travel planning application built with **Google Agent Development Kit (ADK)**, **Gemini**, and the **Agent-to-Agent (A2A) protocol**.
 
 A central coordinator (`root_agent`) orchestrates four domain specialists—**Flights**, **Hotels**, **Attractions**, and a remote **A2A Weather Service**—combining deterministic tool outputs and live API forecasts into grounded travel itineraries without hallucinating data.
@@ -35,8 +37,6 @@ A central coordinator (`root_agent`) orchestrates four domain specialists—**Fl
 ---
 
 ## 2. System Architecture
-
-![AI Travel Planner System Design](images/AI%20Travel%20Planner%20System%20Design.png)
 
 Think of the system as a **travel agency office**:
 - **1 Front-Desk Coordinator (`root_agent`):** Talks to the user, calls specialists as tools (`AgentTool`), waits for structured answers, and compiles the final itinerary.
