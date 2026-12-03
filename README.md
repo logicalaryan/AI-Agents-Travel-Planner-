@@ -261,4 +261,6 @@ python -m google.adk.cli api_server --a2a --port 8001 agents/remote
 
 - **Mock Flight Cities & Fields:** `data/flights_dataset.json` covers routes between **New York**, **London**, and **Paris** (`MM-DD` dates) and does not include ticket prices or live booking mutations.
 - **Mock Hotel Cities:** `data/mock_hotels.json` covers **Paris**, **London**, and **New York** with ratings and nightly USD prices.
+- **Out-of-Dataset Queries (No Hallucination):** Because agents are strictly grounded to tool outputs, asking about a city or country outside the mock dataset returns a polite refusal instead of invented data. For example, asking about hotels in **India** responds with:
+  > *"I'm sorry, but we don't have any hotels listed in India in our database. Currently, the cities we have hotels in are **Paris**, **London**, and **New York**. Would you like to see hotels in one of those cities instead?"*
 - **Session Persistence:** Uses `InMemorySessionService`; conversation history resets when the CLI process exits.
