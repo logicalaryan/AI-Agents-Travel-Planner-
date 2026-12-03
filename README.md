@@ -36,6 +36,8 @@ A central coordinator (`root_agent`) orchestrates four domain specialists—**Fl
 
 ## 2. System Architecture
 
+![AI Travel Planner System Design](images/AI%20Travel%20Planner%20System%20Design.png)
+
 Think of the system as a **travel agency office**:
 - **1 Front-Desk Coordinator (`root_agent`):** Talks to the user, calls specialists as tools (`AgentTool`), waits for structured answers, and compiles the final itinerary.
 - **3 In-Process Specialists (`flight_agent`, `hotel_agent`, `attractions_agent`):** Fast local agents backed by pure Python search tools (`tools/`) and static JSON datasets (`data/`).
